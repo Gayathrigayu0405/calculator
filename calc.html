@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="./calc.css">
+</head>
+<body>
+    <div class="Calculator">
+        <input type="text" id="display">
+    
+    <div class="row">
+        <button onclick="allClear()">AC</button>
+        <button onclick="deletelast()">DE</button>
+        <button onclick="percentage('%')">%</button>
+        <button onclick="appendvalue('/')">/</button>
+    </div>
+    <div class="row">
+        <button onclick="appendvalue('7')">7</button>
+        <button onclick="appendvalue('8')">8</button>
+        <button onclick="appendvalue('9')">9</button>
+        <button onclick="appendvalue('*')">*</button>
+    </div>
+    <div class="row">
+        <button onclick="appendvalue('4')">4</button>
+        <button onclick="appendvalue('5')">5</button>
+        <button onclick="appendvalue('6')">6</button>
+        <button onclick="appendvalue('-')">-</button>
+    </div>
+    <div class="row">
+        <button onclick="appendvalue('1')">1</button>
+        <button onclick="appendvalue('2')">2</button>
+        <button onclick="appendvalue('3')">3</button>
+        <button onclick="appendvalue('+')">+</button>
+    </div>
+    <div class="row">
+        <button onclick="appendvalue('00')">00</button>
+        <button onclick="appendvalue('0')">0</button>
+        <button onclick="appendvalue('.')">.</button>
+        <button class="btn" onclick="calculate('')">=</button>
+    </div>
+    </div>
+
+    <script>
+        let display=document.getElementById("display");
+
+        function appendvalue(value){
+            display.value += value;
+        }
+        function allClear(){
+            display.value ="";
+        }
+        function deletelast(){
+            display.value =display.value.slice(0,-1);
+        }
+        function percentage(){
+            display.value =display.value/100;
+        }
+        function calculate(){
+            try{
+                display.value = eval(display.value);
+            }
+            catch{
+                display.value ="Error";
+            }
+        }
+    </script>
+</body>
+</html>
